@@ -85,7 +85,9 @@ async function fetchPricing() {
 
 async function upsertToSupabase(models) {
   for (const model of models) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/model_pricing`, {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/model_pricing?on_conflict=model_family`,
+      {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -94,7 +96,8 @@ async function upsertToSupabase(models) {
         Prefer: "resolution=merge-duplicates",
       },
       body: JSON.stringify(model),
-    });
+      },
+    );
 
     if (!res.ok) {
       const text = await res.text();
